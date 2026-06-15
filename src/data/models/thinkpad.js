@@ -1,0 +1,110 @@
+/**
+ * thinkpad.js
+ * Lenovo ThinkPad X1 Extreme / P1 Gen 3-class.
+ * From teardown: dual fans joined by TWO serpentine black-clad heat pipes,
+ * RAM under a mylar flap with a "MEMORY ORDER 1|3|2|4" label, dual M.2 bays,
+ * 99.9 Wh battery (exactly at the airline cabin limit), SPK-L/R corners.
+ */
+
+const thinkpad = {
+  label: "ThinkPad Gen 3",
+  subtitle: "Lenovo ThinkPad X1 Extreme / P1 Gen 3-class",
+  camRadius: 23,
+  fans: ["fanL", "fanR"],
+  wires: [[[4.3, 0.4, -1.5], [5.0, 1.0, -2.6], [5.7, 0.6, -3.2]]],
+
+  components: [
+    { id: "chassis", name: "Chassis", shape: "tray", pos: [0, 0, 0], size: [16, 0.16, 10.4], color: "#1a1c1e", noLabel: true,
+      blurb: "Matte black ThinkPad chassis — carbon-fiber lid, magnesium frame, and the signature black insulating mylar over nearly everything inside.", spec: "Carbon/magnesium · MIL-SPEC tested" },
+    { id: "motherboard", name: "Motherboard", shape: "box", pos: [-1.0, 0.18, -1.9], size: [10, 0.14, 4.4], color: "#141618",
+      blurb: "A black PCB largely hidden under black shielding — the all-black-everything look is a ThinkPad signature. Note how little bare board the photo shows.", spec: "Black PCB · heavily shielded" },
+    { id: "fanL", name: "Cooling fan (left)", shape: "fan", pos: [-5.7, 0.48, -3.1], size: [1.15, 0.55], color: "#17191b",
+      blurb: "Left blower of a dual-fan system feeding the serpentine heat-pipe pair.", spec: "Dual fans · serpentine pipes" },
+    { id: "fanR", name: "Cooling fan (right)", shape: "fan", pos: [5.7, 0.48, -3.1], size: [1.15, 0.55], color: "#17191b",
+      blurb: "Right blower — the yellow/green antenna leads in the photo route right past it into the lid.", spec: "Independent PWM" },
+    { id: "heatpipe", name: "Serpentine heat pipes", shape: "serpent", pos: [0, 0, 0], color: "#26282a",
+      path: [[-4.6, 0.58, -3.1], [-2.2, 0.62, -2.2], [0.2, 0.62, -3.4], [2.4, 0.62, -2.4], [4.6, 0.58, -3.1]],
+      blurb: "The photo's most distinctive feature: TWO black-clad copper pipes snaking in S-curves between the fans. The bends route around tall components and spread contact over CPU and GPU — straight lines aren't always best for heat.", spec: "2 pipes · S-routed around components" },
+    { id: "cpu", name: "CPU", shape: "box", pos: [-1.8, 0.44, -2.5], size: [1.5, 0.3, 1.5], color: "#3a4248",
+      blurb: "A 45 W Intel Core H-class under the serpentine pipes and a black shield.", spec: "45 W class · 8 cores" },
+    { id: "gpu", name: "GPU (NVIDIA RTX)", shape: "box", pos: [0.6, 0.44, -2.7], size: [1.6, 0.3, 1.6], color: "#34404a",
+      blurb: "Discrete NVIDIA RTX sharing the serpentine pipe pair with the CPU.", spec: "GeForce/Quadro RTX" },
+    { id: "ram", name: "RAM (under mylar flap)", shape: "ramflap", pos: [1.9, 0.36, -0.7], size: [2.7, 0.22, 2.7], color: "#0f1113",
+      blurb: "The big black flap with the serial label covers two SODIMM slots — and Lenovo printed 'MEMORY ORDER 1|3|2|4' beside it: the exact slot-fill order for dual-channel speed.", spec: "2 SODIMM · ≤64 GB · install-order label" },
+    { id: "ssd", name: "M.2 SSD (slot 1)", shape: "box", pos: [4.5, 0.34, -0.5], size: [0.85, 0.1, 2.3], color: "#2a2e32",
+      blurb: "Primary NVMe drive in a vertical bay (the 'SSD' label in the photo).", spec: "PCIe 4.0 NVMe" },
+    { id: "ssd2", name: "M.2 SSD (slot 2)", shape: "box", pos: [5.9, 0.34, -0.4], size: [0.85, 0.1, 2.3], color: "#33383d",
+      blurb: "A SECOND M.2 bay beside the first — two drives can mirror (RAID 1, survive a drive death) or stripe for speed (RAID 0).", spec: "2nd slot · RAID 0/1 capable" },
+    { id: "wifi", name: "Wi-Fi card", shape: "box", pos: [4.2, 0.34, -1.8], size: [0.95, 0.1, 1.1], color: "#2e4a3a",
+      blurb: "Socketed Wi-Fi 6 card (the green M.2 by the right fan) with antenna leads into the lid.", spec: "Wi-Fi 6 · replaceable" },
+    { id: "ports", name: "Port row", shape: "box", pos: [0.2, 0.3, -4.5], size: [3.6, 0.22, 0.6], color: "#3a3e42",
+      blurb: "Thunderbolt, USB and HDMI on a strip along the back edge — visible at the top of the photo.", spec: "Thunderbolt · USB-A · HDMI" },
+    { id: "kbcon", name: "Keyboard connector (FFC)", shape: "ffc", pos: [0.2, 0.26, 0.7], size: [0.7, 0.04, 1.2], color: "#2a2d30",
+      blurb: "Flat cable from the famous ThinkPad keyboard (and TrackPoint!) to the EC.", spec: "Keyboard + TrackPoint matrix" },
+    { id: "battery", name: "Battery · 99.9 Wh", shape: "battery", pos: [0, 0.45, 2.9], size: [13, 0.6, 3.0], color: "#5a6164", batteryLabel: ["", "99.9", "Wh", "15.6 V · 6404 mAh · EXACTLY at the airline cap"],
+      blurb: "99.9 Wh — engineered to sit EXACTLY at the 100 Wh limit airlines allow in the cabin. One more watt-hour and you couldn't fly with it.", spec: "99.9 Wh · the legal maximum" },
+    { id: "speakerL", name: "Speaker (left)", shape: "box", pos: [-6.9, 0.3, 3.8], size: [1.2, 0.38, 1.3], color: "#222527",
+      blurb: "SPK-L unit in the front corner.", spec: "Stereo pair" },
+    { id: "speakerR", name: "Speaker (right)", shape: "box", pos: [6.9, 0.3, 3.8], size: [1.2, 0.38, 1.3], color: "#222527",
+      blurb: "SPK-R unit in the front corner (its label is visible in the photo).", spec: "Stereo pair" },
+    { id: "hingeL", name: "Hinge", shape: "hinge", noLabel: true, pos: [-6.6, 0.4, -4.7], size: [1.8, 0.5, 0.7], color: "#6e7174",
+      blurb: "Steel hinges; ThinkPad lids open 180° flat.", spec: "Opens 180°" },
+    { id: "hingeR", name: "Hinge", shape: "hinge", noLabel: true, pos: [6.6, 0.4, -4.7], size: [1.8, 0.5, 0.7], color: "#6e7174",
+      blurb: "Steel hinges; ThinkPad lids open 180° flat.", spec: "Opens 180°" },
+    { id: "keyboard", name: "Keyboard (other side)", shape: "ghostdeck", pos: [0, 2.4, 0.4], size: [13, 0.2, 5.2], color: "#33424a", ghost: true,
+      blurb: "The legendary ThinkPad keyboard with the red TrackPoint nub — its matrix includes the pointing stick's strain sensors.", spec: "Ghost · includes TrackPoint" },
+    { id: "display", name: "Display (in the lid)", shape: "ghostscreen", pos: [0, 4.2, -5.9], size: [13.5, 7.6, 0.2], color: "#22343a", ghost: true,
+      blurb: "Up to a 4K OLED panel; frames arrive from the RTX over eDP.", spec: '16" up to 4K · ghost' },
+  ],
+
+  traces: [
+    ["kbcon", "cpu"], ["cpu", "ram"], ["cpu", "ssd"], ["cpu", "ssd2"], ["cpu", "gpu"], ["cpu", "wifi"],
+    ["battery", "motherboard"], ["motherboard", "cpu"], ["gpu", "display"], ["keyboard", "kbcon"],
+    ["cpu", "heatpipe"], ["heatpipe", "fanL"], ["heatpipe", "fanR"], ["ports", "motherboard"],
+  ],
+
+  scenarios: {
+    keypress: { label: "Press a key", icon: "⌨", steps: [
+      { from: "keyboard", to: "kbcon", title: "Matrix scan", text: "The famous ThinkPad keyboard's matrix — which also carries the TrackPoint's strain-gauge signals — sends the press down the FFC." },
+      { from: "kbcon", to: "cpu", title: "Interrupt!", text: "Scancode + interrupt; the CPU responds in microseconds." },
+      { from: "cpu", to: "ram", title: "Driver → app", text: "The driver in RAM routes the key event to the focused app." },
+      { from: "ram", to: "cpu", title: "App reacts", text: "Character inserted into the app's buffer." },
+      { from: "cpu", to: "gpu", title: "Redraw", text: "The RTX rasterizes the update." },
+      { from: "gpu", to: "display", title: "Pixel time", text: "Over eDP to the (possibly OLED) panel." },
+    ] },
+    newtab: { label: "Open a new tab", icon: "🗗", steps: [
+      { from: "keyboard", to: "cpu", title: "Ctrl+T", text: "Routed to the browser." },
+      { from: "cpu", to: "ram", title: "New process", text: "Memory allocated — fill the slots in 1|3|2|4 order and it runs dual-channel, twice the bandwidth." },
+      { from: "cpu", to: "ssd", title: "Cache check", text: "Cached assets read from the primary NVMe." },
+      { from: "ssd", to: "ram", title: "Load to RAM", text: "Into memory they go." },
+      { from: "cpu", to: "wifi", title: "Network", text: "Out via Wi-Fi 6, antennas past the right fan into the lid." },
+      { from: "wifi", to: "ram", title: "Packets return", text: "Parsed into structures in memory." },
+      { from: "cpu", to: "gpu", title: "Layout & paint", text: "GPU composites the page." },
+      { from: "gpu", to: "display", title: "On screen", text: "Done." },
+    ] },
+    savefile: { label: "Save a file", icon: "💾", steps: [
+      { from: "cpu", to: "ram", title: "Serialize", text: "Document becomes bytes in RAM." },
+      { from: "ram", to: "cpu", title: "Write syscall", text: "Blocks and metadata prepared." },
+      { from: "cpu", to: "ssd", title: "Write to slot 1", text: "Data streams to the primary NVMe…" },
+      { from: "ssd", to: "ssd2", title: "RAID mirror", text: "…and if RAID 1 is configured, the SAME data writes to the second drive simultaneously — one drive can die and your file survives." },
+      { from: "ssd2", to: "cpu", title: "Acknowledged", text: "Both copies durable. That's why workstations have two slots." },
+    ] },
+    thermal: { label: "CPU + GPU heat up", icon: "🌡", steps: [
+      { from: "battery", to: "cpu", title: "Load spike", text: "A build or render starts; CPU and GPU ramp together." },
+      { from: "cpu", to: "heatpipe", title: "Into the serpents", text: "Heat enters the two S-curved pipes — the bends route around tall parts and maximize contact over both dies." },
+      { from: "heatpipe", to: "fanL", title: "Left fan", text: "Vapor condensing at the left fin stack…" },
+      { from: "heatpipe", to: "fanR", title: "…and right fan", text: "…and the right one. Both spin up — watch them." },
+      { from: "fanR", to: "cpu", title: "Sustained", text: "The 99.9 Wh pack means it can do this unplugged for a long time." },
+    ] },
+    boot: { label: "Power on", icon: "⏻", steps: [
+      { from: "battery", to: "motherboard", title: "Power rails", text: "The biggest legal battery feeds the rails in sequence." },
+      { from: "motherboard", to: "cpu", title: "CPU reset", text: "UEFI runs — with ThinkPad security: TPM, self-healing BIOS, optional PrivacyGuard." },
+      { from: "cpu", to: "ram", title: "Memory training", text: "Both SODIMMs under the mylar flap initialize." },
+      { from: "cpu", to: "ssd", title: "Find the OS", text: "Bootloader from slot 1 (or the RAID array)." },
+      { from: "ssd", to: "ram", title: "Kernel loads", text: "The kernel takes over." },
+      { from: "gpu", to: "display", title: "Hello", text: "Login screen on the panel." },
+    ] },
+  },
+};
+
+export default thinkpad;
