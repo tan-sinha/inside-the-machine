@@ -13,27 +13,6 @@ npm run build      # production build → dist/
 npm run preview    # serve the production build locally
 ```
 
-## Deploy to Vercel
-
-The repo is deploy-ready (`vercel.json` included; Vercel auto-detects Vite anyway).
-
-**Option A — GitHub import (recommended)**
-1. Push this folder to a GitHub repo:
-   ```bash
-   git init && git add -A && git commit -m "Inside the Machine v1"
-   git remote add origin https://github.com/<you>/inside-the-machine.git
-   git push -u origin main
-   ```
-2. Go to [vercel.com/new](https://vercel.com/new), import the repo, accept the detected Vite defaults, click **Deploy**. Done — every future `git push` redeploys automatically.
-
-**Option B — CLI**
-```bash
-npx vercel        # first run: login + link project
-npx vercel --prod
-```
-
-No environment variables are needed; the app is fully static.
-
 ## Architecture
 
 ```
